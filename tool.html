@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sharpen — The Prediction Specificity Scorer | Calledit</title>
+<meta name="description" content="Free tool: score the specificity of any prediction with AI. Get instant feedback on how to make your prediction sharper, more measurable, and harder to weasel out of." />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="stylesheet" href="/styles.css" />
+<meta property="og:title" content="Sharpen — The Prediction Specificity Scorer" />
+<meta property="og:description" content="Stop making vague predictions. Score yours from 0-100 with AI feedback." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+</head>
+<body>
+<header class="topbar">
+  <a href="/" class="brand">
+    <img src="/logo.png" alt="" class="brand-logo" onerror="this.style.display='none'" />
+    <span class="brand-name">Calledit</span>
+  </a>
+  <nav class="topnav">
+    <a href="/" class="nav-link">Home</a>
+    <a href="#feed" class="nav-link">Live feed</a>
+    <a href="/#waitlist" class="cta-link">Join waitlist</a>
+  </nav>
+</header>
+
+<main class="tool-shell">
+
+  <section class="hero-tool">
+    <div class="badge-row">
+      <span class="badge"><span class="dot"></span> Free tool · No login</span>
+      <span class="badge alt">Beta</span>
+    </div>
+    <h1 class="tool-title">Sharpen<span class="cursor">_</span></h1>
+    <p class="tool-tagline">The prediction specificity scorer. <strong>Vague predictions don't count.</strong> Score yours from 0-100, get AI feedback, and turn weasel-worded hot takes into receipts.</p>
+    <div class="rules">
+      <span class="rule">⚡ Instant AI scoring</span>
+      <span class="rule">🎯 0-100 specificity grade</span>
+      <span class="rule">📌 Sharper rewrite suggested</span>
+      <span class="rule">🏆 Auto-saved to live feed</span>
+    </div>
+  </section>
+
+  <section class="composer-section">
+    <div class="composer card">
+      <label class="field-label" for="predictionInput">
+        <span class="label-num">1</span>
+        Type your prediction
+      </label>
+      <textarea
+        id="predictionInput"
+        rows="3"
+        placeholder="e.g. The Lakers will not make the 2026 NBA playoffs. Or: AI hype crashes by Q3 2026. Or: My sister marries her current boyfriend within 18 months."
+        maxlength="280"
+      ></textarea>
+      <div class="char-row">
+        <span class="char-count"><span id="charCount">0</span> / 280</span>
+        <span class="hint-tip">Tip: include a specific outcome, a deadline, and a measurable threshold.</span>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-field">
+          <label class="field-label" for="categorySelect">
+            <span class="label-num">2</span>
+            Category
+          </label>
+          <select id="categorySelect">
+            <option value="sports">🏀 Sports</option>
+            <option value="politics">🗳️ Politics</option>
+            <option value="tech">💻 Tech / AI</option>
+            <option value="culture">🎬 Pop Culture</option>
+            <option value="weather">⛈️ Weather</option>
+            <option value="personal">👤 Personal life</option>
+            <option value="finance">💰 Finance / Markets</option>
+            <option value="world">🌍 World events</option>
+            <option value="other">🔮 Other</option>
+          </select>
+        </div>
+
+        <div class="meta-field">
+          <label class="field-label" for="resolutionDate">
+            <span class="label-num">3</span>
+            Resolves by
+          </label>
+          <input type="date" id="resolutionDate" />
+        </div>
+
+        <div class="meta-field">
+          <label class="field-label">
+            <span class="label-num">4</span>
+            Confidence
+          </label>
+          <div class="conf-stars" id="confStars">
+            <button type="button" class="star" data-conf="1" aria-label="1 star">★</button>
+            <button type="button" class="star" data-conf="2" aria-label="2 stars">★</button>
+            <button type="button" class="star active" data-conf="3" aria-label="3 stars">★</button>
+            <button type="button" class="star" data-conf="4" aria-label="4 stars">★</button>
+            <button type="button" class="star" data-conf="5" aria-label="5 stars">★</button>
+          </div>
+          <span class="conf-label" id="confLabel">Decent hunch</span>
+        </div>
+      </div>
+
+      <button id="scoreBtn" class="btn btn-primary btn-xl">
+        <span class="btn-emoji">⚡</span>
+        Score this prediction
+      </button>
+      <p class="composer-foot">Powered by Gemini 2.0 Flash · Your prediction joins the live feed below</p>
+    </div>
+  </section>
+
+  <section id="resultSection" class="result-section hidden">
+    <div class="card result-card">
+      <div class="score-block">
+        <div class="big-score-wrap">
+          <div class="big-score" id="bigScore">0</div>
+          <div class="score-out-of">/100</div>
+        </div>
+        <div class="score-meta">
+          <div class="score-label" id="scoreLabel">—</div>
+          <div class="score-bar">
+            <div class="score-bar-fill" id="scoreBarFill"></div>
+          </div>
+          <div class="score-tier-row">
+            <span class="tier-pill" data-min="0">Weasel</span>
+            <span class="tier-pill" data-min="40">Soft</span>
+            <span class="tier-pill" data-min="60">Solid</span>
+            <span class="tier-pill" data-min="80">Sharp</span>
+            <span class="tier-pill" data-min="92">Receipts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-block">
+          <h3 class="result-h"><span class="rh-icon">🔍</span>What's working</h3>
+          <ul class="result-list" id="strengthsList"></ul>
+        </div>
+        <div class="result-block">
+          <h3 class="result-h"><span class="rh-icon">⚠️</span>Weasel words & gaps</h3>
+          <ul class="result-list" id="weaknessesList"></ul>
+        </div>
+      </div>
+
+      <div class="sharper-block">
+        <h3 class="result-h"><span class="rh-icon">✨</span>The sharper version</h3>
+        <p class="sharper-version" id="sharperVersion">—</p>
+        <div class="sharper-actions">
+          <button class="btn btn-ghost" id="useSharperBtn">Use this version</button>
+          <button class="btn btn-ghost" id="copyShareBtn">Copy share text</button>
+        </div>
+      </div>
+
+      <div class="xp-toast" id="xpToast">
+        <span class="xp-emoji">🎯</span>
+        <div class="xp-text">
+          <div class="xp-title">+<span id="xpAwarded">0</span> XP earned</div>
+          <div class="xp-sub">Saved to your prediction log · Get notified when it resolves</div>
+        </div>
+      </div>
+
+      <form id="emailForm" class="email-form">
+        <input type="email" id="emailInput" placeholder="you@example.com — get a reminder when this resolves" required />
+        <button type="submit" class="btn btn-accent">Lock in alert</button>
+      </form>
+      <p class="form-status" id="formStatus"></p>
+    </div>
+  </section>
+
+  <section class="examples-section">
+    <h2 class="section-h">Try a starter prediction <span class="sub">(or write your own above)</span></h2>
+    <div class="examples-grid">
+      <button class="example-btn" data-text="A major US tech CEO publicly resigns by end of Q3 2026." data-cat="tech">
+        <span class="ex-cat">💻 Tech</span>
+        <span class="ex-text">A major US tech CEO publicly resigns by end of Q3 2026.</span>
+      </button>
+      <button class="example-btn" data-text="My team's group chat hits 1,000 messages this month." data-cat="personal">
+        <span class="ex-cat">👤 Personal</span>
+        <span class="ex-text">My team's group chat hits 1,000 messages this month.</span>
+      </button>
+      <button class="example-btn" data-text="Bitcoin closes above $200k on December 31, 2026." data-cat="finance">
+        <span class="ex-cat">💰 Finance</span>
+        <span class="ex-text">Bitcoin closes above $200k on December 31, 2026.</span>
+      </button>
+      <button class="example-btn" data-text="A sequel to The Bear wins the Emmy for Outstanding Drama 2026." data-cat="culture">
+        <span class="ex-cat">🎬 Culture</span>
+        <span class="ex-text">The Bear wins the Emmy for Outstanding Drama 2026.</span>
+      </button>
+    </div>
+  </section>
+
+  <section id="feed" class="feed-section">
+    <div class="feed-head">
+      <h2 class="section-h">🔮 Live prediction feed</h2>
+      <span class="feed-sub">Anonymous · last 12 sharpened predictions</span>
+    </div>
+    <div id="feedList" class="feed-list">
+      <div class="feed-empty" id="feedEmpty">Loading the feed...</div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="card cta-card">
+      <div class="cta-emoji">🏆</div>
+      <h2>Ready for the full app?</h2>
+      <p>Sharpen is just the warmup. The full Calledit app gives you streaks, friend leaderboards, level progression (Hunch → Forecaster → Oracle → Sage), and AI auto-resolution when your prediction's date hits. <strong>Beta launches soon.</strong></p>
+      <a href="/#waitlist" class="btn btn-accent btn-xl">Get early access →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <span class="brand-name-small">Calledit</span>
+      <span class="footer-sub">A Major Solutions Studio experiment</span>
+    </div>
+    <div class="footer-right">
+      <a href="/">Home</a>
+      <a href="https://majorsolutions.studio">Studio</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
